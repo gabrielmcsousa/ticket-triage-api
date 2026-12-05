@@ -4,14 +4,21 @@ from sqlalchemy.orm import Session
 
 from app.classifier.base import LLMClassifier
 from app.classifier.stub import StubLLMClassifier
+from app.classifier.gemini_client import GeminiClassifier
 from app.database import get_db
 from app.models import Ticket
 from app.schemas import TicketCategory, TicketCreate, TicketResponse, TicketSeverity
+from app.config import settings
 
 router = APIRouter(tags=["tickets"])
 
 
 def get_classifier() -> LLMClassifier:
+    if settings.classifier_provider == "gemini":
+        return GeminiClassifier(
+            api_key=settings.gemini_api_key,
+            model=settings.gemini_model,
+        )
     return StubLLMClassifier()
 
 

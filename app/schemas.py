@@ -43,6 +43,6 @@ class TicketResponse(BaseModel):
     severity: TicketSeverity
     summary: str
     suggested_action: str
-    classifier_provider: Literal["stub", "LLM"]
+    classifier_provider: Literal["stub", "gemini"]
     classifier_model: str
     created_at: datetime
