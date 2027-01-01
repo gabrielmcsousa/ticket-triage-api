@@ -18,3 +18,8 @@ REST API built with FastAPI and Pydantic for structured extraction and classific
 
 ```bash
 docker compose up --build -d
+```
+
+### Usage
+[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) — Interactive OpenAPI (Swagger UI) docs when running locally on the default port.
+- If you override the host port in docker-compose.yml or pass --port to uvicorn, adjust the port accordingly.
